@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Speed Click - YOYO</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="rules-card">
+      <h1>Règles : Speed Click</h1>
+      <p class="subtitle">Objectif : Cliquer sur un maximum de bouteilles YOYO en 30 secondes.</p>
+      <div class="rule-block">
+        <h2>Comment jouer :</h2>
+        <ul>
+          <li>Des bouteilles YOYO apparaissent aléatoirement à l'écran</li>
+          <li>Cliquez dessus le plus rapidement possible</li>
+          <li>Chaque clic rapporte 1 point</li>
+          <li>Les bouteilles disparaissent après 2 secondes si non cliquées</li>
+        </ul>
+      </div>
+      <div class="rule-block">
+        <h2>Attention :</h2>
+        <ul>
+          <li>Ne cliquez PAS sur les fausses bouteilles (pénalité de -5 points)</li>
+          <li>Les bouteilles dorées valent 3 points</li>
+          <li>Attention : Si vous cliquez 3 fois sur une fausse bouteille, vous perdez la partie !</li>
+        </ul>
+      </div>
+      <p class="footer-text">Difficulté croissante : Plus vous progressez, plus les bouteilles apparaissent et disparaissent rapidement !</p>
+      <button id="startButton" class="start-button">Compris !</button>
+    </section>
+
+    <section class="game-panel hidden" id="gamePanel">
+      <div class="hud">
+        <div>Score : <span id="scoreValue">0</span></div>
+        <div>Temps : <span id="timeValue">30</span>s</div>
+        <div>Meilleur : <span id="bestScore">0</span></div>
+      </div>
+      <div class="game-board" id="gameBoard"></div>
+      <div class="game-footer">
+        <button id="restartButton" class="secondary-button">Rejouer</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

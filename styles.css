@@ -1,0 +1,209 @@
+:root {
+  --bg: #fff8f1;
+  --card: #f7e6d4;
+  --text: #4d2b19;
+  --accent: #59301b;
+  --accent-light: #8f5d40;
+  --danger: #b12701;
+  --success: #7f8c42;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Inter", system-ui, sans-serif;
+  background: radial-gradient(circle at top, #fef6ef 0%, #efd4c1 55%, #d8b299 100%);
+  color: var(--text);
+}
+
+.app-shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.rules-card,
+.game-panel {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(77, 43, 25, 0.15);
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 20px 60px rgba(77, 43, 25, 0.14);
+}
+
+.rules-card {
+  max-width: 720px;
+  margin: 0 auto 32px;
+}
+
+.rules-card h1 {
+  margin-top: 0;
+  font-size: clamp(2rem, 3vw, 3rem);
+}
+
+.subtitle,
+.footer-text {
+  margin: 0.8rem 0 1.6rem;
+  color: #6c4d3a;
+  line-height: 1.6;
+}
+
+.rule-block h2 {
+  margin-bottom: 0.8rem;
+  font-size: 1.05rem;
+}
+
+.rule-block ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  line-height: 1.7;
+}
+
+.start-button,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 999px;
+  padding: 14px 28px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.start-button {
+  width: 100%;
+  background: linear-gradient(90deg, #4e2913 0%, #6b3e22 100%);
+  color: #fff;
+}
+
+.start-button:hover,
+.secondary-button:hover {
+  transform: translateY(-2px);
+}
+
+.hidden {
+  display: none;
+}
+
+.game-panel {
+  position: relative;
+}
+
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.game-board {
+  position: relative;
+  width: 100%;
+  min-height: 520px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #fffbf5 0%, #f6e3d4 100%);
+  border: 1px solid rgba(77, 43, 25, 0.12);
+  overflow: hidden;
+}
+
+.bottle {
+  position: absolute;
+  width: 84px;
+  height: 84px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.1s ease;
+}
+
+.bottle:hover {
+  transform: scale(1.08);
+}
+
+.bottle img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.bottle--gold::after,
+.bottle--bad::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+}
+
+.bottle--gold::after {
+  box-shadow: inset 0 0 0 4px rgba(255, 215, 0, 0.45);
+}
+
+.bottle--bad::after {
+  background: rgba(177, 39, 1, 0.3);
+}
+
+.bottle--bad .cross {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.95);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.bottle--bad .cross::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  transform: rotate(90deg);
+}
+
+.game-footer {
+  margin-top: 18px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.result-message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--accent);
+  font-size: 1.15rem;
+  line-height: 1.5;
+  text-align: center;
+  border-radius: 24px;
+}
+
+.secondary-button {
+  background: #fff;
+  color: var(--accent);
+  border: 1px solid rgba(77, 43, 25, 0.14);
+}
+
+@media (max-width: 720px) {
+  .hud {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .bottle {
+    width: 68px;
+    height: 68px;
+  }
+}
